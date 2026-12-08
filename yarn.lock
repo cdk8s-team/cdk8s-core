@@ -3631,9 +3631,9 @@ jsii-reflect@^1.143.0:
     yargs "^17.7.3"
 
 jsii-rosetta@6.0.x:
-  version "6.0.28"
-  resolved "https://registry.yarnpkg.com/jsii-rosetta/-/jsii-rosetta-6.0.28.tgz#71b6e42972ad0e107f3bf087342ecd563d2c5b59"
-  integrity sha512-C3m7OzCyzVL1hyJ+0C01PO5qL3USoTOlU6g70w4RoGji1jEmqn66IDME9JQYg/YNEMgHO2pbYumJFdOAXLN00g==
+  version "6.0.29"
+  resolved "https://registry.yarnpkg.com/jsii-rosetta/-/jsii-rosetta-6.0.29.tgz#d3f110bc4899e506c628216687454e3a2de65c96"
+  integrity sha512-1fKXRAMdSTeMHyk0zBU/mbK0Gc+0RU0vmElFR0/SekHrPCTBmgHOcFOzFopM+lSiipLDqvOmIw6niAnAF0PHDA==
   dependencies:
     "@jsii/check-node" "^1.143.0"
     "@jsii/spec" "^1.143.0"
@@ -3650,9 +3650,9 @@ jsii-rosetta@6.0.x:
     yargs "^17.7.3"
 
 jsii@6.0.x, jsii@~6.0.0:
-  version "6.0.25"
-  resolved "https://registry.yarnpkg.com/jsii/-/jsii-6.0.25.tgz#40ac83807f6e966156e58d96a06b044c48cf6826"
-  integrity sha512-wkpb5ZIWpw4GhmEqEsDSQfkGBkTcJSF0Uy4zP8oNInww1UfPlSlNCdGQfA1pPtlBW1FHbUyAhyzh41r5R0NYJw==
+  version "6.0.26"
+  resolved "https://registry.yarnpkg.com/jsii/-/jsii-6.0.26.tgz#807f1749548c301a0fb92babdd90dedd525383af"
+  integrity sha512-BLRCNsHH0ndmOVbGXkgH/ps1j5tb8DVtFCYU8PCihPul5JRh9PZqylADZfiDqdD0ncIwq0lPtg/EzwdZf7wjHg==
   dependencies:
     "@jsii/check-node" "1.143.0"
     "@jsii/spec" "1.143.0"
