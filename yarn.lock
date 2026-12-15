@@ -2487,9 +2487,9 @@ fast-xml-parser@^5.12.1:
     xml-naming "^0.3.0"
 
 fastq@^1.6.0:
-  version "1.20.3"
-  resolved "https://registry.yarnpkg.com/fastq/-/fastq-1.20.3.tgz#7ab8731e647b56abcfeee997dae333ca3ee1d04d"
-  integrity sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==
+  version "1.20.5"
+  resolved "https://registry.yarnpkg.com/fastq/-/fastq-1.20.5.tgz#0a8742de51011834efed8b09bc7eef03f5fc2419"
+  integrity sha512-+dv5giXJKX0KDuv811PTv40wzmuwvan6gane0VJdtiThfHRFUzPIKp+Q9e1kT/oanUDCgj7ppIp8X2E2JWt8KQ==
   dependencies:
     reusify "^1.0.4"
 
@@ -3587,9 +3587,9 @@ jsii-diff@^1.143.0:
     yargs "^17.7.3"
 
 jsii-docgen@^10.5.0:
-  version "10.13.7"
-  resolved "https://registry.yarnpkg.com/jsii-docgen/-/jsii-docgen-10.13.7.tgz#a42fda01a9e2e117736fe85b2f9f384b140b2774"
-  integrity sha512-w+j20eJoi8d8AQ1Bv75bh+6imUFgoXbTJ1S3zenIkr6Del1glpMSmb8eMWCwRtholuMq+3AgK8eM+K8a+uyqSQ==
+  version "10.13.8"
+  resolved "https://registry.yarnpkg.com/jsii-docgen/-/jsii-docgen-10.13.8.tgz#ddf62c06b58186789083d4b161940f651ff6b07f"
+  integrity sha512-Vh66NJNRkaJfBc5m46rXUPZm6VaXBNEu2Uu5xNXmldQPrAy+xoBJdJQ9SM8Ey1gM4F/okC4Ytb0mOTNSCDIN8w==
   dependencies:
     "@jsii/spec" "^1.143.0"
     case "^1.6.3"
