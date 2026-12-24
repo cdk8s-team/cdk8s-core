@@ -100,9 +100,22 @@ export class Yaml {
 
 /**
  * Loads a url (or file) and returns the contents.
- * This method spawns a child process in order to perform an http call synchronously.
  */
 function loadurl(url: string): string {
+  let stat: fs.Stats | undefined;
+  try {
+    stat = fs.lstatSync(url);
+  } catch {
+    // Not a local path. Treat it as a url.
+  }
+  if (stat) {
+    // A symlink or a directory yields nothing, as it did when the child
+    // process below read local files too.
+    return stat.isFile() ? fs.readFileSync(url, 'utf-8') : '';
+  }
+
+  // Node.js cannot perform an http call synchronously, so do it in a child
+  // process.
   const script = path.join(__dirname, '_loadurl.mjs');
   return execFileSync(process.execPath, [script, url], {
     encoding: 'utf-8',
