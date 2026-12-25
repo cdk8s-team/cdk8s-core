@@ -74,6 +74,15 @@ describe('toDnsLabel', () => {
     expect(toDnsName('hello/world-this/is-cool')).toEqual('hello-world-this-is-cool-c81c7478');
   });
 
+  test('strips default children before truncating to maxLen', () => {
+    expect(
+      toDnsName('my-long-app-foo/my-long-app-foo/my-cluster-role-for-monitoring/ClusterRoleBinding/Resource', {
+        includeHash: false,
+        maxLen: 63,
+      }),
+    ).toEqual('my-long-app-f-my-cluster-role-for-monitoring-clusterrolebinding');
+  });
+
   test('optional hash', () => {
     expect(toDnsName('hello/default/foo/world/resource', { includeHash: false })).toEqual('hello-foo-world');
     expect(toDnsName('hello/world/this/is/cool', { includeHash: false, maxLen: 8 })).toEqual('is-cool');
