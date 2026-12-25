@@ -80,6 +80,60 @@ test('CronJob names are at most 52 characters', () => {
   expect(ob2.name.length).toBeLessThanOrEqual(52);
 });
 
+test('ClusterRoleBinding names preserve distinct outer segments without hashes', () => {
+  const app = Testing.app();
+  const names: string[] = [];
+
+  for (const appName of ['my-long-app-foo', 'my-long-app-bar']) {
+    const chart = new Chart(app, appName, { disableResourceNameHashes: true });
+    const role = new Construct(new Construct(chart, appName), 'my-cluster-role-for-monitoring');
+    const binding = new ApiObject(new Construct(role, 'ClusterRoleBinding'), 'Resource', {
+      apiVersion: 'rbac.authorization.k8s.io/v1',
+      kind: 'ClusterRoleBinding',
+    });
+    names.push(binding.name);
+  }
+
+  expect(names).toEqual([
+    'my-long-app-foo-my-cluster-role-for-monitoring-clusterrolebinding',
+    'my-long-app-bar-my-cluster-role-for-monitoring-clusterrolebinding',
+  ]);
+});
+
+test('DNS_SUBDOMAIN kinds allow names up to 253 characters', () => {
+  const app = Testing.app();
+  const chart = new Chart(app, 'test', { disableResourceNameHashes: true });
+  const longId = 'a'.repeat(300);
+
+  const deployment = new ApiObject(chart, 'd'.repeat(80), {
+    apiVersion: 'apps/v1',
+    kind: 'Deployment',
+  });
+  const capped = new ApiObject(chart, longId, {
+    apiVersion: 'rbac.authorization.k8s.io/v1',
+    kind: 'ClusterRoleBinding',
+  });
+
+  expect(deployment.name.length).toEqual(85);
+  expect(capped.name.length).toEqual(253);
+});
+
+test('DNS_LABEL and unknown kinds remain capped at 63 characters', () => {
+  const app = Testing.app();
+  const chart = new Chart(app, 'test', { disableResourceNameHashes: true });
+  const longId = 'a'.repeat(100);
+
+  for (const [apiVersion, kind] of [
+    ['v1', 'Service'],
+    ['v1', 'Namespace'],
+    ['batch/v1', 'Job'],
+    ['example.com/v1', 'MyCustomResource'],
+  ]) {
+    const obj = new ApiObject(chart, `${kind.toLowerCase()}-${longId}`, { apiVersion, kind });
+    expect(obj.name.length).toBeLessThanOrEqual(63);
+  }
+});
+
 test('tokens are resolved during synth', () => {
   // GIVEN
   const app = Testing.app();

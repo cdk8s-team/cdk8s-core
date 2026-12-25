@@ -172,6 +172,7 @@ function omitDefaultChild(value: string, _: number, __: string[]) {
 function toHumanForm(components: string[], delim: string, maxLen: number) {
   return components.reverse()
     .filter(omitDuplicates)
+    .filter(omitDefaultChild)
     .join('/')
     .slice(0, maxLen)
     .split('/')
