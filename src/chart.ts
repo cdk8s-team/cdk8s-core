@@ -5,6 +5,43 @@ import { Names } from './names';
 
 const CHART_SYMBOL = Symbol.for('cdk8s.Chart');
 const CRONJOB = 'CronJob';
+const CRONJOB_MAX_LEN = 52;
+const DNS_SUBDOMAIN_MAX_LEN = 253;
+const DNS_SUBDOMAIN_KINDS = new Set([
+  'ClusterRole',
+  'ClusterRoleBinding',
+  'ConfigMap',
+  'CustomResourceDefinition',
+  'DaemonSet',
+  'Deployment',
+  'HorizontalPodAutoscaler',
+  'Ingress',
+  'LimitRange',
+  'NetworkPolicy',
+  'PersistentVolume',
+  'PersistentVolumeClaim',
+  'Pod',
+  'PodDisruptionBudget',
+  'PriorityClass',
+  'ReplicaSet',
+  'ResourceQuota',
+  'Role',
+  'RoleBinding',
+  'Secret',
+  'ServiceAccount',
+  'StatefulSet',
+  'StorageClass',
+]);
+
+function maxObjectNameLength(kind: string): number | undefined {
+  if (kind === CRONJOB) {
+    return CRONJOB_MAX_LEN;
+  }
+  if (DNS_SUBDOMAIN_KINDS.has(kind)) {
+    return DNS_SUBDOMAIN_MAX_LEN;
+  }
+  return undefined;
+}
 
 export interface ChartProps {
   /**
@@ -106,17 +143,11 @@ export class Chart extends Construct {
   /**
    * Generates a app-unique name for an object given it's construct node path.
    *
-   * Different resource types may have different constraints on names
-   * (`metadata.name`). The previous version of the name generator was
-   * compatible with DNS_SUBDOMAIN but not with DNS_LABEL.
-   *
-   * For example, `Deployment` names must comply with DNS_SUBDOMAIN while
-   * `Service` names must comply with DNS_LABEL.
-   *
-   * Since there is no formal specification for this, the default name
-   * generation scheme for kubernetes objects in cdk8s was changed to DNS_LABEL,
-   * since it’s the common denominator for all kubernetes resources
-   * (supposedly).
+   * Different resource types have different constraints on names
+   * (`metadata.name`). `CronJob` names are capped at 52 characters, known
+   * built-in `DNS_SUBDOMAIN` kinds are capped at 253 characters, and all other
+   * kinds (including `Service`, `Namespace`, `Job`, and CRDs) default to 63
+   * characters (`DNS_LABEL`).
    *
    * You can override this method if you wish to customize object names at the
    * chart level.
@@ -126,7 +157,7 @@ export class Chart extends Construct {
   public generateObjectName(apiObject: ApiObject) {
     return Names.toDnsLabel(apiObject, {
       includeHash: !this._disableResourceNameHashes,
-      maxLen: apiObject.kind == CRONJOB ? 52 : undefined,
+      maxLen: maxObjectNameLength(apiObject.kind),
     });
   }
 
